@@ -1,0 +1,16 @@
+# IDE
+.idea/
+*.iml
+
+# Backup files
+*_backup.js
+*_corrupted_backup.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+

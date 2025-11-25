@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Simulator 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader">
+            <h1>🚜 Farm Simulator 3D</h1>
+            <p>Caricamento...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <!-- 3D Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div class="ui-overlay">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1>🚜 Farm Simulator 3D</h1>
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-icon">🌾</span>
+                        <span id="worked-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🌱</span>
+                        <span id="seeded-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">💰</span>
+                        <span id="money-count">1000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Selection Panel -->
+            <div class="vehicle-panel">
+                <h3>Mezzi Agricoli</h3>
+                <div class="vehicles">
+                    <button class="vehicle-btn active" data-vehicle="tractor">
+                        <span class="vehicle-icon">🚜</span>
+                        <span class="vehicle-name">Trattore</span>
+                    </button>
+                    <button class="vehicle-btn" data-vehicle="harvester">
+                        <span class="vehicle-icon">🌾</span>
+                        <span class="vehicle-name">Mietitrice</span>
+                    </button>
+                    <button class="vehicle-btn" data-vehicle="seeder">
+                        <span class="vehicle-icon">🌱</span>
+                        <span class="vehicle-name">Seminatrice</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Crop Selection Panel -->
+            <div class="crop-panel">
+                <h3>Tipo di Coltura</h3>
+                <div class="crops">
+                    <button class="crop-btn active" data-crop="wheat">
+                        <span class="crop-icon">🌾</span>
+                        <span class="crop-name">Grano</span>
+                        <span class="crop-value">50💰</span>
+                    </button>
+                    <button class="crop-btn" data-crop="strawberry">
+                        <span class="crop-icon">🍓</span>
+                        <span class="crop-name">Fragole</span>
+                        <span class="crop-value">80💰</span>
+                    </button>
+                    <button class="crop-btn" data-crop="broccoli">
+                        <span class="crop-icon">🥦</span>
+                        <span class="crop-name">Broccoli</span>
+                        <span class="crop-value">60💰</span>
+                    </button>
+                    <button class="crop-btn" data-crop="watermelon">
+                        <span class="crop-icon">🍉</span>
+                        <span class="crop-name">Anguria</span>
+                        <span class="crop-value">100💰</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Info -->
+            <div class="controls-panel">
+                <h3>Controlli</h3>
+                <div class="control-item">
+                    <kbd>W A S D</kbd>
+                    <span>Movimento</span>
+                </div>
+                <div class="control-item">
+                    <kbd>SPAZIO</kbd>
+                    <span>Lavora terra</span>
+                </div>
+                <div class="control-item">
+                    <kbd>1 2 3</kbd>
+                    <span>Cambia mezzo</span>
+                </div>
+                <div class="control-item">
+                    <kbd>4 5 6 7</kbd>
+                    <span>Cambia coltura</span>
+                </div>
+                <div class="control-item">
+                    <kbd>Mouse</kbd>
+                    <span>Trascina per ruotare</span>
+                </div>
+                <div class="control-item">
+                    <kbd>Rotella</kbd>
+                    <span>Zoom</span>
+                </div>
+            </div>
+
+            <!-- Action Feedback -->
+            <div id="action-feedback" class="action-feedback"></div>
+
+            <!-- Mobile Touch Controls -->
+            <div class="mobile-controls">
+                <!-- Virtual Joystick -->
+                <div id="joystick-container" class="joystick-container">
+                    <div id="joystick-base" class="joystick-base"></div>
+                    <div id="joystick-stick" class="joystick-stick"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="action-btn" class="mobile-btn action-btn">
+                        <span>LAVORA</span>
+                        <small>SPAZIO</small>
+                    </button>
+                    <button id="vehicle-cycle-btn" class="mobile-btn vehicle-cycle-btn">
+                        <span>🚜</span>
+                        <small>MEZZO</small>
+                    </button>
+                    <button id="crop-cycle-btn" class="mobile-btn crop-cycle-btn">
+                        <span>🌾</span>
+                        <small>COLTURA</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
